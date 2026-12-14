@@ -54,7 +54,7 @@ export function CartDrawer() {
         aria-labelledby="cart-drawer-heading"
         className="absolute top-0 bottom-0 end-0 w-full max-w-[440px] bg-[#FAF6F0] shadow-2xl flex flex-col"
       >
-        <header className="px-5 py-4 bg-white border-b border-[#33201B]/12 flex items-center justify-between gap-3">
+        <header className="px-5 py-4 bg-white border-b border-[#33201B]/10 flex items-center justify-between gap-3">
           <div>
             <h2 id="cart-drawer-heading" className="font-editorial text-xl font-bold text-[#33201B]">
               {lang === 'ar' ? 'سلة التسوق' : 'Shopping Cart'}
@@ -69,7 +69,7 @@ export function CartDrawer() {
             type="button"
             onClick={() => setCartDrawerOpen(false)}
             aria-label={lang === 'ar' ? 'إغلاق السلة' : 'Close Shopping Cart'}
-            className="w-10 h-10 rounded-full border border-[#33201B]/15 bg-[#FAF6F0] hover:border-[#7A1C2E] inline-flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#FAF6F0] hover:bg-[#F2EAE0] text-[#33201B] inline-flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -93,7 +93,7 @@ export function CartDrawer() {
                 <Link
                   to={ROUTES.shop}
                   onClick={() => setCartDrawerOpen(false)}
-                  className="min-h-10 px-5 py-2 rounded-md bg-[#7A1C2E] text-white text-sm font-semibold inline-flex items-center"
+                  className="min-h-10 px-5 py-2 rounded-lg bg-[#7A1C2E] text-white text-sm font-semibold inline-flex items-center"
                 >
                   {lang === 'ar' ? 'تسوّق الآن' : 'Explore Shop'}
                 </Link>
@@ -114,7 +114,7 @@ export function CartDrawer() {
                   return (
                     <div
                       key={getCartLineKey(entry.id, entry.variantId)}
-                      className="bg-white border border-[#33201B]/12 rounded-xl p-3.5 grid grid-cols-[68px_1fr] gap-3.5 items-center"
+                      className="bg-white border border-[#33201B]/10 rounded-xl p-3.5 grid grid-cols-[68px_1fr] gap-3.5 items-center"
                     >
                       <Link
                         to={ROUTES.product(product.slug)}
@@ -148,12 +148,12 @@ export function CartDrawer() {
                               : 'Price on inquiry'}
                         </p>
                         <div className="flex items-center justify-between gap-2">
-                          <div className="inline-flex items-center gap-2 border border-[#33201B]/15 rounded-md p-0.5 bg-[#FAF6F0]">
+                          <div className="inline-flex items-center gap-2 border border-[#33201B]/12 rounded-lg p-0.5 bg-[#FAF6F0]">
                             <button
                               type="button"
                               onClick={() => updateCartQty(entry.id, -1, entry.variantId)}
                               aria-label={lang === 'ar' ? 'إنقاص الكمية' : 'Decrease quantity'}
-                              className="w-7 h-7 rounded bg-white text-[#7A1C2E] inline-flex items-center justify-center cursor-pointer"
+                              className="w-7 h-7 rounded-md bg-white text-[#7A1C2E] inline-flex items-center justify-center cursor-pointer"
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
@@ -164,7 +164,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => updateCartQty(entry.id, 1, entry.variantId)}
                               aria-label={lang === 'ar' ? 'زيادة الكمية' : 'Increase quantity'}
-                              className="w-7 h-7 rounded bg-white text-[#7A1C2E] inline-flex items-center justify-center cursor-pointer"
+                              className="w-7 h-7 rounded-md bg-white text-[#7A1C2E] inline-flex items-center justify-center cursor-pointer"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -186,7 +186,7 @@ export function CartDrawer() {
               </div>
 
               {upsellProduct && (
-                <div className="p-3.5 rounded-xl bg-[#F2EAE0]/75 border border-[#B38B4D]/35">
+                <div className="p-3.5 rounded-xl bg-[#F2EAE0]/70 border border-[#B38B4D]/30">
                   <p className="text-[11px] font-bold text-[#7A1C2E] mb-2">
                     {lang === 'ar' ? 'إكمال الضيافة البحرينية' : 'Complete Your Hospitality'}
                   </p>
@@ -211,14 +211,15 @@ export function CartDrawer() {
                     <button
                       type="button"
                       onClick={() => addToCart(upsellProduct.id, 1, undefined, { silent: true })}
-                      className="min-h-8 px-3 py-1.5 rounded-md bg-white border border-[#7A1C2E] text-[#7A1C2E] hover:bg-[#7A1C2E] hover:text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                      className="min-h-8 px-3 py-1.5 rounded-lg bg-white border border-[#7A1C2E] text-[#7A1C2E] hover:bg-[#7A1C2E] hover:text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
                     >
                       {lang === 'ar' ? '+ أضف' : '+ Add'}
                     </button>
                   </div>
                 </div>
               )}
-              <div className="p-3.5 rounded-xl bg-white border border-[#33201B]/12 space-y-1.5">
+
+              <div className="p-3.5 rounded-xl bg-white border border-[#33201B]/10 space-y-1.5">
                 <label
                   htmlFor="drawer-gift-note"
                   className="block text-xs font-bold text-[#33201B]"
@@ -239,7 +240,7 @@ export function CartDrawer() {
                       ? 'اكتب عبارة الإهداء أو تفاصيل التغليف...'
                       : 'Add a gift message or packaging note...'
                   }
-                  className="w-full min-h-9 px-3 py-1.5 rounded-md border border-[#33201B]/15 bg-[#FAF6F0] text-xs focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
+                  className="w-full min-h-9 px-3 py-1.5 rounded-lg border border-[#33201B]/12 bg-[#FAF6F0] text-xs focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
                 />
               </div>
             </>
@@ -247,7 +248,7 @@ export function CartDrawer() {
         </div>
 
         {cart.length > 0 && (
-          <footer className="p-5 bg-white border-t border-[#33201B]/12 space-y-3">
+          <footer className="p-5 bg-white border-t border-[#33201B]/10 space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="font-semibold text-[#5D4C46]">
                 {lang === 'ar' ? 'المجموع الفرعي' : 'Subtotal'}
@@ -272,14 +273,14 @@ export function CartDrawer() {
               <Link
                 to={ROUTES.cart}
                 onClick={() => setCartDrawerOpen(false)}
-                className="min-h-11 px-4 py-2 rounded-md border border-[#7A1C2E] text-[#7A1C2E] hover:bg-[#F5E6E9] text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-colors"
+                className="min-h-11 px-4 py-2 rounded-lg border border-[#7A1C2E] text-[#7A1C2E] hover:bg-[#F5E6E9] text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-colors"
               >
                 {lang === 'ar' ? 'صفحة السلة' : 'View Cart'}
               </Link>
               <Link
                 to={ROUTES.checkout}
                 onClick={() => setCartDrawerOpen(false)}
-                className="min-h-11 px-4 py-2 rounded-md bg-[#7A1C2E] hover:bg-[#58111F] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                className="min-h-11 px-4 py-2 rounded-lg bg-[#7A1C2E] hover:bg-[#58111F] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <span>{lang === 'ar' ? 'إتمام الطلب' : 'Checkout'}</span>
                 <ArrowIcon className="w-4 h-4 shrink-0" aria-hidden="true" />

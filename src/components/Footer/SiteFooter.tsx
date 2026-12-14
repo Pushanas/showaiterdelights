@@ -20,8 +20,8 @@ export function SiteFooter() {
           </Link>
           <p className="text-sm leading-relaxed text-[#FAF6F0]/80 max-w-sm">
             {lang === 'ar'
-              ? 'متجر شويطر ديلايتس — حكاية بحرينية منذ 1850. المحرق، مملكة البحرين.'
-              : 'Showaiter Delights — A Bahraini story since 1850. Muharraq, Kingdom of Bahrain.'}
+              ? 'متجر شويطر ديلايتس — حكاية بحرينية منذ 1850. المحرق، مملكة البحرين · تنسيق هدايا المجالس والديوانيات في البحرين والكويت والخليج.'
+              : 'Showaiter Delights — A Bahraini story since 1850. Muharraq, Kingdom of Bahrain · Curated gifting across Bahrain, Kuwait & the GCC.'}
           </p>
           <div className="text-xs text-[#FAF6F0]/75 space-y-1">
             <p>

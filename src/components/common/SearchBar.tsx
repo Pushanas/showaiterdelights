@@ -99,6 +99,29 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
         </form>
 
         <div className="p-4 sm:p-5 max-h-[65vh] overflow-y-auto space-y-5">
+          {!query.trim() && (
+            <div>
+              <h3 className="text-xs font-bold text-[#7A1C2E] mb-2">
+                {lang === 'ar' ? 'الأكثر بحثاً' : 'Popular Searches'}
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {(lang === 'ar'
+                  ? ['الحلوى الملكية', 'رهش', 'صندوق الهدايا', 'جوز البيكان', 'متاي', 'القهوة العربية']
+                  : ['Royal Halwa', 'Rahash', 'Gift Box', 'Pecan Nuts', 'Mattai', 'Arabic Coffee']
+                ).map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => setQuery(term)}
+                    className="px-2.5 py-1 rounded-md bg-[#FAF6F0] border border-[#33201B]/12 hover:border-[#7A1C2E] hover:text-[#7A1C2E] text-xs font-medium text-[#33201B] transition-colors cursor-pointer"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {suggestions.collections.length > 0 && (
             <div>
               <h3 className="text-xs font-bold text-[#7A1C2E] mb-2.5">

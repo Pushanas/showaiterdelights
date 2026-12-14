@@ -96,6 +96,32 @@ export function CartPage() {
           )}
         </div>
 
+        {cart.length > 0 && (
+          <nav
+            aria-label={lang === 'ar' ? 'مراحل الطلب' : 'Order steps'}
+            className="grid grid-cols-3 gap-2 sm:gap-4 bg-white border border-[#33201B]/12 rounded-xl p-3 sm:p-4 text-xs sm:text-sm"
+          >
+            <div className="flex items-center gap-2 font-bold text-[#7A1C2E]">
+              <span className="w-6 h-6 rounded-full bg-[#7A1C2E] text-white text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
+                1
+              </span>
+              <span className="truncate">{lang === 'ar' ? 'مراجعة السلة' : 'Review Cart'}</span>
+            </div>
+            <div className="flex items-center gap-2 font-medium text-[#5D4C46]">
+              <span className="w-6 h-6 rounded-full bg-[#F2EAE0] text-[#33201B] text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
+                2
+              </span>
+              <span className="truncate">{lang === 'ar' ? 'الاستلام والإهداء' : 'Delivery & Gift'}</span>
+            </div>
+            <div className="flex items-center gap-2 font-medium text-[#5D4C46]">
+              <span className="w-6 h-6 rounded-full bg-[#F2EAE0] text-[#33201B] text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
+                3
+              </span>
+              <span className="truncate">{lang === 'ar' ? 'التأكيد المباشر' : 'Confirmation'}</span>
+            </div>
+          </nav>
+        )}
+
         {cart.length === 0 ? (
           <EmptyState
             icon={<ShoppingBag className="w-6 h-6" />}

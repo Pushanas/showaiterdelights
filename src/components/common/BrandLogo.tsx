@@ -37,15 +37,14 @@ export function BrandLogo({ lang, variant = 'header' }: BrandLogoProps) {
 
   if (variant === 'crest') {
     return (
-      <div className="inline-flex items-center gap-3.5 bg-[#FAF6F0] px-4 py-3 rounded-xl border border-[#B38B4D]/55 shadow-sm">
-        <div className="w-12 h-12 rounded-lg border border-[#33201B]/18 bg-white/85 flex items-center justify-center p-1.5 shrink-0">
-          <img
-            src={BRAND_CONFIG.assets.logo}
-            alt={brandName}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-contain mix-blend-multiply"
-          />
-        </div>
+      <div className="inline-flex items-center gap-3.5 bg-[#FAF6F0] px-4 py-3 rounded-xl border border-[#B38B4D]/45 shadow-sm">
+        <img
+          src="/assets/aistudio/IMG_0100_9bdfe910.webp"
+          alt={brandName}
+          referrerPolicy="no-referrer"
+          className="h-11 w-auto object-contain shrink-0"
+        />
+        <div className="h-8 w-px bg-[#33201B]/15 shrink-0" aria-hidden="true" />
         <div className="min-w-0">
           <span className="block font-editorial text-xl font-bold text-[#33201B] leading-tight whitespace-nowrap">
             {brandName}
@@ -62,10 +61,10 @@ export function BrandLogo({ lang, variant = 'header' }: BrandLogoProps) {
     return (
       <div className="flex items-center gap-2.5 min-w-0">
         <img
-          src={BRAND_CONFIG.assets.logo}
+          src="/assets/aistudio/IMG_0100_9bdfe910.webp"
           alt={brandName}
           referrerPolicy="no-referrer"
-          className="h-9 w-auto object-contain mix-blend-multiply shrink-0"
+          className="h-9 w-auto object-contain shrink-0"
         />
         <span className="font-editorial text-lg font-bold text-[#33201B] truncate">
           {brandName}
@@ -74,18 +73,20 @@ export function BrandLogo({ lang, variant = 'header' }: BrandLogoProps) {
     );
   }
 
-  /* Header variant: clean single-row emblem + wordmark directly on ivory header surface (no boxy sticker) */
+  /* Header variant: transparent heritage emblem + subtle hairline rule + crisp single-line wordmark */
   return (
     <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-      <div className="h-10 sm:h-11 px-1.5 flex items-center justify-center shrink-0">
-        <img
-          src={BRAND_CONFIG.assets.logo}
-          alt={brandName}
-          referrerPolicy="no-referrer"
-          className="h-9 sm:h-10 w-auto object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-        />
-      </div>
-      <span className="hidden xs:inline sm:inline font-editorial text-lg sm:text-xl font-bold text-[#33201B] leading-none tracking-tight whitespace-nowrap">
+      <img
+        src="/assets/aistudio/IMG_0100_9bdfe910.webp"
+        alt={brandName}
+        referrerPolicy="no-referrer"
+        className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+      />
+      <span
+        aria-hidden="true"
+        className="hidden sm:block h-6 w-px bg-[#33201B]/15 shrink-0"
+      />
+      <span className="hidden sm:inline font-editorial text-lg lg:text-xl font-bold text-[#33201B] leading-none tracking-tight whitespace-nowrap">
         {brandName}
       </span>
     </div>

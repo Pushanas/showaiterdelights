@@ -102,16 +102,32 @@ export function buildWhatsappOrderLink(
       : customer.preferredBranch;
     lines.push(
       `${lang === 'ar' ? 'طريقة الاستلام' : 'Fulfillment'}: ${
-        lang === 'ar' ? 'استلام من الفرع' : 'Branch Pickup'
+        lang === 'ar' ? 'استلام من الفرع (البحرين)' : 'Branch Pickup (Bahrain)'
       } (${branchName})`,
     );
+  } else if (customer.fulfillment === 'gcc_kuwait') {
+    const addressBits = [customer.deliveryArea.trim(), customer.deliveryAddress?.trim()]
+      .filter(Boolean)
+      .join(' — ');
+    lines.push(
+      `${lang === 'ar' ? 'طريقة الاستلام' : 'Fulfillment'}: ${
+        lang === 'ar'
+          ? 'طلب تنسيق هدايا وشحن (الكويت ودول الخليج)'
+          : 'Kuwait & GCC Gift / Travel Dispatch Inquiry'
+      }${addressBits ? ` — ${addressBits}` : ''}`,
+    );
+    if (customer.deliveryTimePreference?.trim()) {
+      lines.push(
+        `${lang === 'ar' ? 'موعد أو تفاصيل المناسبة' : 'Timing / Occasion'}: ${customer.deliveryTimePreference.trim()}`,
+      );
+    }
   } else {
     const addressBits = [customer.deliveryArea.trim(), customer.deliveryAddress?.trim()]
       .filter(Boolean)
       .join(' — ');
     lines.push(
       `${lang === 'ar' ? 'طريقة الاستلام' : 'Fulfillment'}: ${
-        lang === 'ar' ? 'طلب توصيل' : 'Delivery Inquiry'
+        lang === 'ar' ? 'التوصيل داخل البحرين' : 'Bahrain Delivery Inquiry'
       }${addressBits ? ` — ${addressBits}` : ''}`,
     );
     if (customer.deliveryTimePreference?.trim()) {

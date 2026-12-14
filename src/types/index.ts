@@ -20,7 +20,7 @@ export type ProductTypeFilter = 'all' | 'retail' | 'cafe';
 
 export type PolicyKey = 'privacy' | 'terms' | 'faq';
 
-export type FulfillmentType = 'pickup' | 'delivery';
+export type FulfillmentType = 'pickup' | 'delivery' | 'gcc_kuwait';
 
 export type ViewMode = 'grid' | 'list';
 

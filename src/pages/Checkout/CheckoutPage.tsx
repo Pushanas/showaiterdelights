@@ -50,8 +50,23 @@ export function CheckoutPage() {
 
   const quickGiftNotes =
     lang === 'ar'
-      ? ['تغليف هدية فاخرة', 'إهداء: عيدكم مبارك', 'مناسبة خاصة / استقبال']
-      : ['Luxury gift wrapping', 'Gift note: Eid Mubarak', 'Private reception greeting'];
+      ? [
+          'تغليف سفر محكم ومناسب للهدايا',
+          'إهداء خاص: ديوانية / مناسبة',
+          'تغليف هدية فاخرة',
+          'إهداء: عيدكم مبارك',
+        ]
+      : [
+          'Travel-sealed gift packaging',
+          'Diwaniya / Reception gift note',
+          'Luxury gift wrapping',
+          'Gift note: Eid Mubarak',
+        ];
+
+  const kuwaitAreas =
+    lang === 'ar'
+      ? ['الكويت — العاصمة', 'الكويت — حولي / السالمية', 'الكويت — الفروانية', 'الكويت — الأحمدي', 'الكويت — الجهراء', 'الكويت — مبارك الكبير']
+      : ['Kuwait City', 'Hawalli / Salmiya', 'Farwaniya', 'Ahmadi', 'Jahra', 'Mubarak Al-Kabeer'];
 
   const handleApplyNotePreset = (preset: string) => {
     const trimmed = customerInfo.note.trim();
@@ -88,13 +103,17 @@ export function CheckoutPage() {
     }
 
     if (
-      customerInfo.fulfillment === 'delivery' &&
+      (customerInfo.fulfillment === 'delivery' || customerInfo.fulfillment === 'gcc_kuwait') &&
       !customerInfo.deliveryArea.trim()
     ) {
       setErrorMsg(
-        lang === 'ar'
-          ? 'يرجى تحديد المنطقة أو العنوان المطلوب للتوصيل.'
-          : 'Please enter your delivery area in Bahrain.',
+        customerInfo.fulfillment === 'gcc_kuwait'
+          ? lang === 'ar'
+            ? 'يرجى تحديد المدينة أو المحافظة (مثل الكويت — السالمية أو المدينة الخليجية).'
+            : 'Please select or enter your destination city/governorate (e.g. Kuwait — Salmiya).'
+          : lang === 'ar'
+            ? 'يرجى تحديد المنطقة أو العنوان المطلوب للتوصيل.'
+            : 'Please enter your delivery area in Bahrain.',
       );
       return;
     }
@@ -150,6 +169,40 @@ export function CheckoutPage() {
             {lang === 'ar' ? 'إتمام وتأكيد الطلب' : 'Checkout & Order Confirmation'}
           </h1>
         </div>
+
+        {cart.length > 0 && (
+          <nav
+            aria-label={lang === 'ar' ? 'مراحل الطلب' : 'Order steps'}
+            className="grid grid-cols-3 gap-2 sm:gap-4 bg-white border border-[#33201B]/12 rounded-xl p-3 sm:p-4 text-xs sm:text-sm"
+          >
+            <Link to={ROUTES.cart} className="flex items-center gap-2 font-medium text-[#1E5A3E]">
+              <span className="w-6 h-6 rounded-full bg-[#1E5A3E] text-white text-xs font-bold inline-flex items-center justify-center shrink-0">
+                ✓
+              </span>
+              <span className="truncate">{lang === 'ar' ? 'مراجعة السلة' : 'Review Cart'}</span>
+            </Link>
+            <div className="flex items-center gap-2 font-bold text-[#7A1C2E]">
+              <span className="w-6 h-6 rounded-full bg-[#7A1C2E] text-white text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums">
+                2
+              </span>
+              <span className="truncate">{lang === 'ar' ? 'الاستلام والإهداء' : 'Delivery & Gift'}</span>
+            </div>
+            <div
+              className={`flex items-center gap-2 ${
+                submissionResult ? 'font-bold text-[#1E5A3E]' : 'font-medium text-[#5D4C46]'
+              }`}
+            >
+              <span
+                className={`w-6 h-6 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0 tabular-nums ${
+                  submissionResult ? 'bg-[#1E5A3E] text-white' : 'bg-[#F2EAE0] text-[#33201B]'
+                }`}
+              >
+                {submissionResult ? '✓' : '3'}
+              </span>
+              <span className="truncate">{lang === 'ar' ? 'التأكيد المباشر' : 'Confirmation'}</span>
+            </div>
+          </nav>
+        )}
 
         {cart.length === 0 ? (
           <EmptyState
@@ -247,9 +300,21 @@ export function CheckoutPage() {
                   {lang === 'ar' ? '2. طريقة الاستلام أو التوصيل' : '2. Pickup & Delivery'}
                 </h2>
 
-                <div className="grid grid-cols-2 gap-3 p-1 rounded-lg bg-[#FAF6F0] border border-[#33201B]/10">
-                  {(['pickup', 'delivery'] as FulfillmentType[]).map((mode) => {
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1 rounded-lg bg-[#FAF6F0] border border-[#33201B]/10">
+                  {(['pickup', 'delivery', 'gcc_kuwait'] as FulfillmentType[]).map((mode) => {
                     const active = customerInfo.fulfillment === mode;
+                    const label =
+                      mode === 'pickup'
+                        ? lang === 'ar'
+                          ? 'استلام من الفرع (البحرين)'
+                          : 'Branch Pickup'
+                        : mode === 'delivery'
+                          ? lang === 'ar'
+                            ? 'التوصيل داخل البحرين'
+                            : 'Bahrain Delivery'
+                          : lang === 'ar'
+                            ? 'الكويت ودول الخليج'
+                            : 'Kuwait & GCC';
                     return (
                       <button
                         key={mode}
@@ -257,19 +322,13 @@ export function CheckoutPage() {
                         onClick={() =>
                           setCustomerInfo({ ...customerInfo, fulfillment: mode })
                         }
-                        className={`min-h-10 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                        className={`min-h-10 px-2.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#7A1C2E] text-white'
                             : 'text-[#5D4C46] hover:text-[#231613]'
                         }`}
                       >
-                        {mode === 'pickup'
-                          ? lang === 'ar'
-                            ? 'استلام من الفرع'
-                            : 'Branch Pickup'
-                          : lang === 'ar'
-                            ? 'التوصيل داخل البحرين'
-                            : 'Delivery Inquiry'}
+                        {label}
                       </button>
                     );
                   })}
@@ -299,67 +358,137 @@ export function CheckoutPage() {
                     </select>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label
-                        htmlFor="chk-area"
-                        className="block text-xs sm:text-sm font-semibold text-[#33201B] mb-1.5"
-                      >
-                        {lang === 'ar' ? 'المنطقة / المدينة *' : 'Area / City *'}
-                      </label>
-                      <input
-                        id="chk-area"
-                        type="text"
-                        placeholder={lang === 'ar' ? 'المحرق، المنامة، الرفاع...' : 'Muharraq, Manama, Riffa...'}
-                        value={customerInfo.deliveryArea}
-                        onChange={(e) =>
-                          setCustomerInfo({ ...customerInfo, deliveryArea: e.target.value })
-                        }
-                        className="w-full min-h-11 px-3.5 py-2 rounded-md border border-[#33201B]/15 bg-[#FAF6F0] text-sm focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="chk-window"
-                        className="block text-xs sm:text-sm font-semibold text-[#33201B] mb-1.5"
-                      >
-                        {lang === 'ar' ? 'الوقت المفضل' : 'Preferred Delivery Window'}
-                      </label>
-                      <input
-                        id="chk-window"
-                        type="text"
-                        placeholder={lang === 'ar' ? 'صباحاً / مساءً' : 'Morning / Evening'}
-                        value={customerInfo.deliveryTimePreference}
-                        onChange={(e) =>
-                          setCustomerInfo({
-                            ...customerInfo,
-                            deliveryTimePreference: e.target.value,
-                          })
-                        }
-                        className="w-full min-h-11 px-3.5 py-2 rounded-md border border-[#33201B]/15 bg-[#FAF6F0] text-sm focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
-                      />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="chk-address"
-                        className="block text-xs sm:text-sm font-semibold text-[#33201B] mb-1.5"
-                      >
-                        {lang === 'ar'
-                          ? 'العنوان التفصيلي (منزل / طريق / مجمع)'
-                          : 'Street Address (Building / Road / Block)'}
-                      </label>
-                      <input
-                        id="chk-address"
-                        type="text"
-                        value={customerInfo.deliveryAddress}
-                        onChange={(e) =>
-                          setCustomerInfo({
-                            ...customerInfo,
-                            deliveryAddress: e.target.value,
-                          })
-                        }
-                        className="w-full min-h-11 px-3.5 py-2 rounded-md border border-[#33201B]/15 bg-[#FAF6F0] text-sm focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
-                      />
+                  <div className="space-y-4">
+                    {customerInfo.fulfillment === 'gcc_kuwait' && (
+                      <div className="p-3.5 rounded-xl bg-[#FBF4E6] border border-[#B38B4D]/45 space-y-2">
+                        <p className="text-xs font-semibold text-[#33201B]">
+                          {lang === 'ar'
+                            ? 'تنسيق طلبات الكويت ودول الخليج (هدايا السفر والديوانيات):'
+                            : 'Kuwait & GCC Dispatch Coordination:'}
+                        </p>
+                        <p className="text-xs text-[#5D4C46] leading-relaxed">
+                          {lang === 'ar'
+                            ? 'اختر المحافظة أو اكتب المدينة الخليجية ليقوم فريقنا بتأكيد التغليف المحكم للسفر وخيارات التوصيل والتكلفة الفعلية عبر الواتساب.'
+                            : 'Select a Kuwait governorate or enter any GCC destination—our concierge will confirm travel-sealed packaging and delivery coordination live via WhatsApp.'}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {kuwaitAreas.map((area) => {
+                            const selected = customerInfo.deliveryArea === area;
+                            return (
+                              <button
+                                key={area}
+                                type="button"
+                                onClick={() =>
+                                  setCustomerInfo({ ...customerInfo, deliveryArea: area })
+                                }
+                                className={`px-2.5 py-1 rounded text-[11px] font-semibold border transition-colors cursor-pointer ${
+                                  selected
+                                    ? 'bg-[#7A1C2E] text-white border-[#7A1C2E]'
+                                    : 'bg-white text-[#33201B] border-[#33201B]/15 hover:border-[#7A1C2E]'
+                                }`}
+                              >
+                                {area}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="chk-area"
+                          className="block text-xs sm:text-sm font-semibold text-[#33201B] mb-1.5"
+                        >
+                          {customerInfo.fulfillment === 'gcc_kuwait'
+                            ? lang === 'ar'
+                              ? 'الدولة والمحافظة / المدينة *'
+                              : 'Country & Governorate / City *'
+                            : lang === 'ar'
+                              ? 'المنطقة / المدينة *'
+                              : 'Area / City *'}
+                        </label>
+                        <input
+                          id="chk-area"
+                          type="text"
+                          placeholder={
+                            customerInfo.fulfillment === 'gcc_kuwait'
+                              ? lang === 'ar'
+                                ? 'مثال: الكويت — السالمية / الرياض / دبي'
+                                : 'e.g. Kuwait — Salmiya / Riyadh / Dubai'
+                              : lang === 'ar'
+                                ? 'المحرق، المنامة، الرفاع...'
+                                : 'Muharraq, Manama, Riffa...'
+                          }
+                          value={customerInfo.deliveryArea}
+                          onChange={(e) =>
+                            setCustomerInfo({ ...customerInfo, deliveryArea: e.target.value })
+                          }
+                          className="w-full min-h-11 px-3.5 py-2 rounded-md border border-[#33201B]/15 bg-[#FAF6F0] text-sm focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="chk-window"
+                          className="block text-xs sm:text-sm font-semibold text-[#33201B] mb-1.5"
+                        >
+                          {customerInfo.fulfillment === 'gcc_kuwait'
+                            ? lang === 'ar'
+                              ? 'موعد السفر / المناسبة (اختياري)'
+                              : 'Target Date / Occasion (optional)'
+                            : lang === 'ar'
+                              ? 'الوقت المفضل'
+                              : 'Preferred Delivery Window'}
+                        </label>
+                        <input
+                          id="chk-window"
+                          type="text"
+                          placeholder={
+                            customerInfo.fulfillment === 'gcc_kuwait'
+                              ? lang === 'ar'
+                                ? 'مثال: غداً مساءً / قبل عطلة نهاية الأسبوع'
+                                : 'e.g. Before Thursday / Evening arrival'
+                              : lang === 'ar'
+                                ? 'صباحاً / مساءً'
+                                : 'Morning / Evening'
+                          }
+                          value={customerInfo.deliveryTimePreference}
+                          onChange={(e) =>
+                            setCustomerInfo({
+                              ...customerInfo,
+                              deliveryTimePreference: e.target.value,
+                            })
+                          }
+                          className="w-full min-h-11 px-3.5 py-2 rounded-md border border-[#33201B]/15 bg-[#FAF6F0] text-sm focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label
+                          htmlFor="chk-address"
+                          className="block text-xs sm:text-sm font-semibold text-[#33201B] mb-1.5"
+                        >
+                          {customerInfo.fulfillment === 'gcc_kuwait'
+                            ? lang === 'ar'
+                              ? 'العنوان التفصيلي أو اسم المستلم / الديوانية'
+                              : 'Detailed Address, Hotel, or Recipient Details'
+                            : lang === 'ar'
+                              ? 'العنوان التفصيلي (منزل / طريق / مجمع)'
+                              : 'Street Address (Building / Road / Block)'}
+                        </label>
+                        <input
+                          id="chk-address"
+                          type="text"
+                          value={customerInfo.deliveryAddress}
+                          onChange={(e) =>
+                            setCustomerInfo({
+                              ...customerInfo,
+                              deliveryAddress: e.target.value,
+                            })
+                          }
+                          className="w-full min-h-11 px-3.5 py-2 rounded-md border border-[#33201B]/15 bg-[#FAF6F0] text-sm focus:bg-white focus:border-[#7A1C2E] focus:outline-none"
+                        />
+                      </div>
                     </div>
                   </div>
                 )}

@@ -3,12 +3,15 @@ import { Link, useParams } from 'react-router-dom';
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   Heart,
+  MessageCircle,
   Minus,
   Plus,
   Share2,
   ShoppingBag,
 } from 'lucide-react';
+import { BRAND_CONFIG } from '../../config/brand';
 import { ProductCard } from '../../components/product/ProductCard';
 import { ProductGallery } from '../../components/product/ProductGallery';
 import { Breadcrumbs } from '../../components/ui/Breadcrumbs';
@@ -42,6 +45,7 @@ export function ProductDetailsPage() {
   );
   const [qty, setQty] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<'craft' | 'dispatch' | null>('craft');
 
   useEffect(() => {
     if (!product) return;
@@ -359,23 +363,102 @@ export function ProductDetailsPage() {
                 ))}
               </ul>
 
-              {product.officialUrl && (
-                <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href={`https://wa.me/${
+                    product.isCafeItem ? BRAND_CONFIG.cafeWhatsapp : BRAND_CONFIG.sweetsWhatsapp
+                  }?text=${encodeURIComponent(
+                    lang === 'ar'
+                      ? `السلام عليكم، أستفسر عن: ${primaryInfo.name} [SKU: ${displaySku}]`
+                      : `Hello, I have an inquiry regarding: ${primaryInfo.name} [SKU: ${displaySku}]`,
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#7A1C2E] hover:underline"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {lang === 'ar'
+                      ? 'استفسار فوري عن المنتج أو طلبات الكميات'
+                      : 'Concierge inquiry on WhatsApp'}
+                  </span>
+                </a>
+
+                {product.officialUrl && (
                   <a
                     href={product.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#7A1C2E] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#5D4C46] hover:text-[#7A1C2E] hover:underline"
+                  >
+                    <span>
+                      {lang === 'ar' ? 'الصفحة الرسمية' : 'Official Store Page'}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+
+              {/* Maison Quality & GCC/Kuwait Dispatch Accordion */}
+              <div className="pt-3 border-t border-[#33201B]/10 divide-y divide-[#33201B]/10">
+                <div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenAccordion((prev) => (prev === 'craft' ? null : 'craft'))
+                    }
+                    aria-expanded={openAccordion === 'craft'}
+                    className="w-full py-2.5 flex items-center justify-between gap-2 text-start text-xs sm:text-sm font-bold text-[#33201B] cursor-pointer"
                   >
                     <span>
                       {lang === 'ar'
-                        ? 'معاينة صفحة المنتج على الموقع الرسمي'
-                        : 'View verified product on showaiterdelights.com'}
+                        ? 'الجودة والتغليف المحكم للهدايا'
+                        : 'Craftsmanship & Gift Packaging Standards'}
                     </span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        openAccordion === 'craft' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {openAccordion === 'craft' && (
+                    <p className="pb-3 text-xs sm:text-sm text-[#5D4C46] leading-relaxed">
+                      {lang === 'ar'
+                        ? 'تُجهّز حلويات ومنتجات شويطر ديلايتس بعناية من المكونات الطبيعية والزعفران والهيل، مع تغليف فاخر ومحكم يحافظ على النكهة والجودة أثناء الضيافة أو السفر.'
+                        : 'Prepared with natural ingredients, select saffron, and cardamom, sealed in luxury Showaiter packaging built to preserve freshness for hosting and travel.'}
+                    </p>
+                  )}
                 </div>
-              )}
+
+                <div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenAccordion((prev) => (prev === 'dispatch' ? null : 'dispatch'))
+                    }
+                    aria-expanded={openAccordion === 'dispatch'}
+                    className="w-full py-2.5 flex items-center justify-between gap-2 text-start text-xs sm:text-sm font-bold text-[#33201B] cursor-pointer"
+                  >
+                    <span>
+                      {lang === 'ar'
+                        ? 'الاستلام في البحرين وتنسيق طلبات الكويت والخليج'
+                        : 'Bahrain Pickup & Kuwait / GCC Dispatch'}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        openAccordion === 'dispatch' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {openAccordion === 'dispatch' && (
+                    <p className="pb-3 text-xs sm:text-sm text-[#5D4C46] leading-relaxed">
+                      {lang === 'ar'
+                        ? 'متاح للاستلام المباشر من فروعنا في مملكة البحرين أو التوصيل، مع إمكانية تنسيق طلبات الهدايا والديوانيات إلى الكويت ودول الخليج عبر صفحة إتمام الطلب والواتساب الرسمي.'
+                        : 'Available for branch pickup or delivery across Bahrain, plus bespoke travel-sealed gift and diwaniya dispatch coordination to Kuwait and GCC destinations via checkout.'}
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
