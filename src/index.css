@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #FAF6F0;
+  --bg-parchment: #F2EAE0;
+  --surface-white: #FFFFFF;
+  --brand-crimson: #7A1C2E;
+  --brand-crimson-deep: #58111F;
+  --brand-berry: #A44255;
+  --brand-berry-soft: #F5E6E9;
+  --brand-gold: #B38B4D;
+  --brand-gold-soft: rgba(179, 139, 77, 0.28);
+  --brand-wood: #33201B;
+  --brand-wood-deep: #241612;
+  --ink-primary: #231613;
+  --ink-secondary: #5D4C46;
+  --border-hairline: rgba(51, 32, 27, 0.13);
+
+  --font-ar-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-ar-display: "Amiri", Georgia, serif;
+  --font-en-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-en-display: "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ar-sans);
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-en-sans);
+}
+
+.font-display-ar {
+  font-family: var(--font-ar-display);
+}
+
+.font-display-en {
+  font-family: var(--font-en-display);
+}
+
+html[lang="ar"] .font-editorial {
+  font-family: var(--font-ar-display);
+}
+
+html[lang="en"] .font-editorial {
+  font-family: var(--font-en-display);
+  letter-spacing: -0.01em;
+}
+
+/* Signature Bahraini Geometric Frieze */
+.bahrain-triangle-strip {
+  height: 10px;
+  width: 100%;
+  background-image:
+    linear-gradient(135deg, var(--brand-crimson) 25%, transparent 25%),
+    linear-gradient(225deg, var(--brand-crimson) 25%, transparent 25%),
+    linear-gradient(45deg, var(--brand-gold) 25%, transparent 25%),
+    linear-gradient(315deg, var(--brand-gold) 25%, transparent 25%);
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+  opacity: 0.28;
+}
+
+/* Subtle luxury card focus and elevation curve */
+.luxury-card {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

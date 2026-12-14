@@ -1,0 +1,6 @@
+{
+  "name": "Showaiter Delights — شويطر ديلايتس",
+  "description": "الموقع الرسمي لعلامة شويطر ديلايتس البحرينية: حكاية بحرينية منذ 1850 — حلويات بحرينية تقليدية وحديثة، هدايا، سناكس، كافيه، وخدمات الضيافة والتموين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
